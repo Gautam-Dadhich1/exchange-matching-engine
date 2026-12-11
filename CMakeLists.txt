@@ -22,3 +22,6 @@ if(BUILD_TESTING)
   target_link_libraries(me_tests PRIVATE me GTest::gtest_main)
   gtest_discover_tests(me_tests)
 endif()
+
+add_executable(me_bench bench/bench.cpp)
+target_link_libraries(me_bench PRIVATE me)
