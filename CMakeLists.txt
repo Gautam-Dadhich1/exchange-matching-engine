@@ -11,3 +11,12 @@ add_compile_options(-Wall -Wextra -Wpedantic)
 
 add_library(me INTERFACE)
 target_include_directories(me INTERFACE include)
+
+include(CTest)
+if(BUILD_TESTING)
+  find_package(GTest REQUIRED)
+  include(GoogleTest)
+  add_executable(me_tests tests/matching_engine_test.cpp)
+  target_link_libraries(me_tests PRIVATE me GTest::gtest_main)
+  gtest_discover_tests(me_tests)
+endif()
